@@ -1,0 +1,7 @@
+requests=528 ok=510 failed=18 first_fail_s=0.32 last_fail_s=2.62
+withdraw_after_s=2.59
+seen with 1 route(s): spine1 (Type-5) after 5.97 s, leaf1 (next hops) after 10.60 s (polled, ~1 s steps)
+answered before event: lb1=88 lb2=70
+answered after event:  lb2=352
+failure kinds: HTTP503=10 TimeoutError=8
+csv:528,510,18,0.32,2.62,2.59,5.97,10.60

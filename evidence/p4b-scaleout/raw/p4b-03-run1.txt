@@ -1,0 +1,7 @@
+requests=556 ok=531 failed=25 first_fail_s=-2.85 last_fail_s=0.78
+withdraw_after_s=0.78
+seen with 1 route(s): spine1 (Type-5) after 1.90 s, leaf1 (next hops) after 8.03 s (polled, ~1 s steps)
+answered before event: lb1=34 lb2=78
+answered after event:  lb2=419
+failure kinds: ConnectionRefusedError=24 TimeoutError=1
+csv:556,531,25,-2.85,0.78,0.78,1.90,8.03

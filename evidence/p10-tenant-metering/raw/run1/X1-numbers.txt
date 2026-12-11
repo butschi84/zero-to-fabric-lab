@@ -1,0 +1,11 @@
+X1 · counters per customer · 2026-11-30T07:07:00Z .. 2026-11-30T08:07:00Z (60 min), profiles profiles.env
+method: gNMI sub-interface octet counters (10 s), volume = counter difference end - start, MB = 10^6 bytes;
+        mean = volume * 8 / window; max = highest 1-min rate from the raw counters (x1_maxrate.py, 60-s windows, 10-s steps)
+customer      EW MB   NS out   NS in    NS MB  total MB   share  NS share  mean Mbit/s  max Mbit/s
+cust-a       4338.5    477.2    10.9    488.1    4826.6   36.2%     10.1%        10.73       10.86
+cust-b       7239.3    377.4     8.8    386.2    7625.5   57.3%      5.1%        16.95       26.57
+cust-c        431.3    425.4     8.1    433.5     864.8    6.5%     50.1%         1.92        7.48
+all         12009.1                    1307.8   13316.9
+counter difference = dashboard: yes, every value, to the byte
+corrected 2026-11-30: max was first read from the recording-rule rate (cust-a 12.92, cust-b 26.59, cust-c 9.31),
+which carries rule-timing artefacts (README, X1); the max above comes from the raw counters. Volumes unchanged.

@@ -1,0 +1,47 @@
+# gnmic for phase 10: subscribes to the leafs and border1 over the out-of-band
+# management network and serves the counters as a Prometheus endpoint (:9804),
+# scraped every 10 s. Counters only (bytes and packets per sub-interface), the
+# truth for volumes; nothing here is sampled. Read every 5 s, twice per scrape, so a
+# scrape always carries a fresh reading even when one arrives late; every value keeps
+# the device's own timestamp (export-timestamps), which rate() relies on.
+username: admin
+password: NokiaSrl1!
+skip-verify: true
+encoding: json_ietf
+targets:
+  leaf1: {address: 172.30.30.21:57400}
+  leaf2: {address: 172.30.30.22:57400}
+  border1: {address: 172.30.30.31:57400}
+subscriptions:
+  subif:
+    paths:
+      - /interface[name=ethernet-1/*]/subinterface[index=*]/statistics/in-octets
+      - /interface[name=ethernet-1/*]/subinterface[index=*]/statistics/out-octets
+      - /interface[name=ethernet-1/*]/subinterface[index=*]/statistics/in-packets
+      - /interface[name=ethernet-1/*]/subinterface[index=*]/statistics/out-packets
+      - /interface[name=irb0]/subinterface[index=*]/statistics/in-octets
+      - /interface[name=irb0]/subinterface[index=*]/statistics/out-octets
+    mode: stream
+    stream-mode: sample
+    sample-interval: 5s
+processors:
+  strip-modules:
+    event-strings:
+      value-names: [".*"]
+      tag-names: [".*"]
+      transforms:
+        - replace: {apply-on: name, old: "srl_nokia-[a-z0-9-]+:", new: ""}
+  to-number:
+    event-convert:
+      value-names: [".*"]
+      type: float
+outputs:
+  prom:
+    type: prometheus
+    listen: :9804
+    metric-prefix: srl
+    append-subscription-name: false
+    strings-as-labels: true
+    expiration: 60s
+    export-timestamps: true
+    event-processors: [strip-modules, to-number]

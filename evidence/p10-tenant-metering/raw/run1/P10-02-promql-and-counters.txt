@@ -1,0 +1,26 @@
+# P10-02 · prometheus · 2026-11-30T08:07:45Z
+window 2026-11-30T07:07:00Z .. 2026-11-30T08:07:00Z (3600 s); gNMI sub-interface counters (frame bytes without FCS)
+raw PromQL, each read at T0 and at T1 (instant query); volume = end - start.  S = srl_interface_subinterface_statistics
+  NO = S_out_octets{source="border1",interface_name="ethernet-1/1",subinterface_index="<t>"}
+  NI = S_in_octets{source="border1",interface_name="ethernet-1/1",subinterface_index="<t>"}
+  AC = sum(S_in_octets{source=~"leaf.",interface_name="ethernet-1/<p>",subinterface_index="0"})
+  IR = sum(S_in_octets{source=~"leaf.",interface_name="irb0",subinterface_index="<vlan>"})
+  cust-a/b/c: t = 11/12/13, p = 1/2/3, vlan = 1101/1201/1301;  east-west = AC - IR,  north-south = NO + NI
+customer ctr        start (T0)         end (T1)      difference
+cust-a   AC          171765104       4986482492      4814717388
+cust-a   IR           52002377        528244291       476241914
+cust-a   NO           51463978        528664484       477200506
+cust-a   NI            1085328         11990076        10904748
+cust-b   AC          518337776       8134330579      7615992803
+cust-b   IR                476        376703552       376703076
+cust-b   NO                204        377429126       377428922
+cust-b   NI                574          8762089         8761515
+cust-c   AC            1637285        857279900       855642615
+cust-c   IR                476        424303752       424303276
+cust-c   NO                204        425431880       425431676
+cust-c   NI                500          8077785         8077285
+customer   east-west MB  dashboard  north-south MB  dashboard   total MB  dashboard  check
+cust-a         4338.475   4338.475         488.105    488.105   4826.581   4826.581  match
+cust-b         7239.290   7239.290         386.190    386.190   7625.480   7625.480  match
+cust-c          431.339    431.339         433.509    433.509    864.848    864.848  match
+dashboard = Grafana /api/ds/query of the panel queries over the same window; all 3 customers match to the byte

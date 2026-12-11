@@ -1,0 +1,13 @@
+node                      mem_MiB    cpu_%
+corp1                          26     0.00
+corp2                           6     0.00
+lb1                           103     0.96
+lb2                            79     1.35
+leaf1                        1280     0.00
+leaf2                        1287     0.00
+leaf3                        1316     0.00
+spine1                       1245     0.00
+spine2                       1313     0.00
+srv1                            4     0.25
+srv2                            4     0.23
+srv3                            4     0.65

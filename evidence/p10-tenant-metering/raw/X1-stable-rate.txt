@@ -1,0 +1,29 @@
+# Stable rate of this lab, measured 2026-11-30 06:58-07:06 UTC, before the X1 run (Apple Silicon Mac,
+# Docker Desktop VM with 10 CPUs / 19.5 GiB, two unrelated kind clusters running in the same VM).
+# iperf3 3.x TCP, 10 s per step; "retr" = TCP retransmissions of the sender; ping from a-vm1 to a-vm2
+# (10.0.0.20, east-west through leaf1 -> spine -> leaf2) at 4-5/s during the step.
+
+unpaced, one TCP stream
+  a-vm1 -> a-vm2 (east-west, VXLAN)        35.3 Mbit/s sent, 34.3 received, 437 retr in 8 s
+  a-vm1 -> inet  (north-south, border, fw) 52.8 Mbit/s sent, 44.2 received, 465 retr in 8 s
+  idle RTT a-vm1 -> a-vm2                  0.37 ms avg (20 pings)
+
+paced, b-vm1 -> b-vm2, 2 streams (-P 2 -b <total/2>M)
+  total  delivered  retr/10 s
+  10     10.1       18
+  16     16.1       68
+  20     20.1       125
+  24     24.1       117
+  30     30.2       67
+  40     40.1       158
+  50     43.8       1069     <- saturated: delivers less than offered
+
+paced, together with cust-a (20 streams x 0.5 Mbit/s = 10 Mbit/s) and ping from a-vm1
+  cust-a 10 + cust-b 15 = 25    0 % ping loss, RTT avg 0.48 ms, max 4.8 ms
+  cust-a 10 + cust-b 25 = 35    0 % ping loss, RTT avg 0.32 ms, max 0.58 ms
+  cust-a 10 + cust-b 30 = 40   10 % ping loss, RTT max 1.4 ms, cust-b 708 retr in 15 s   <- congested
+
+Result: stable maximum 35 Mbit/s in total through one leaf pair; retransmissions occur at every rate
+(the emulated datapath drops a few packets even at 10 Mbit/s), so the criterion is "delivered = offered
+and no ping loss", not "zero retransmissions". The profiles stay at or below 35 Mbit/s at every moment
+(base 25.5, cust-b burst 35.5, cust-c burst 30).

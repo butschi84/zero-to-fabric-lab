@@ -1,0 +1,7 @@
+requests=304 ok=304 failed=0 first_fail_s=- last_fail_s=-
+announce_after_s=0.76
+seen with 2 route(s): spine1 (Type-5) after 5.72 s, leaf1 (next hops) after 4.97 s (polled, ~1 s steps)
+answered before event: lb1=77
+answered after event:  lb1=165 lb2=62
+failure kinds: -
+csv:304,304,0,,,0.76,5.72,4.97

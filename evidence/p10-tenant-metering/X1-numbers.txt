@@ -1,0 +1,12 @@
+X1 · counters per customer · 2026-11-30T16:09:56Z .. 2026-11-30T17:09:56Z (60 min), profiles profiles.env
+method: gNMI sub-interface octet counters (10 s), volume = counter difference end - start, MB = 10^6 bytes;
+        mean = volume * 8 / window; max = highest 1-min rate from the raw counters (x1_maxrate.py, 60-s windows, 10-s steps)
+customer      EW MB   NS out   NS in    NS MB  total MB   share  NS share  mean Mbit/s  max Mbit/s
+cust-a       4328.4    477.2     9.3    486.5    4814.9   36.2%     10.1%        10.70       11.45
+cust-b       7225.8    377.4     7.6    385.0    7610.8   57.3%      5.1%        16.91       26.60
+cust-c        429.9    424.2     6.1    430.3     860.2    6.5%     50.0%         1.91        7.49
+all         11984.1                    1301.9   13285.9
+counter difference = dashboard: yes, every value, to the byte
+(the dashboard legend's rate() peak: cust-a 11.50, cust-b 26.63, cust-c 8.90; rate() extrapolates to the window edges)
+run 2 = reference; run 1 (07:07-08:07 UTC) in raw/run1/, within 0.5 %. Rate panel: switch counter-lag dips remain (README).
+cust-a's max 11.45 contains a switch counter catch-up (16:47:26); its steady 1-min rate is ~10.8.

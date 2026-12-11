@@ -1,0 +1,23 @@
+# P4b-01 · leaf1 · 2026-12-11T11:58:34Z
+leaf1# show network-instance corp route-table ipv4-unicast prefix 10.9.200.10/32   (ECMP: two VTEPs)
+Prefix          Route Type  Route Owner   Active  Next-hop (Type)
+--------------  ----------  ------------  ------  -------------------------------
+10.9.200.10/32  bgp-evpn    bgp_evpn_mgr  True    10.255.0.12/32 (indirect/vxlan)
+                                                  10.255.0.13/32 (indirect/vxlan)
+
+spine1# show network-instance default protocols bgp routes evpn route-type 5 summary | grep 10.9.200.10
+  RD               IP prefix        next hop (leaf VTEP)
+  10.255.0.12:9    10.9.200.10/32   10.255.0.12
+  10.255.0.13:9    10.9.200.10/32   10.255.0.13
+
+leaf2# show network-instance shared route-table ipv4-unicast prefix 10.9.200.10/32   (lb1 local, leaf3's copy inactive)
+Prefix          Route Type  Route Owner   Active  Next-hop (Type)
+--------------  ----------  ------------  ------  -------------------------------
+10.9.200.10/32  bgp         bgp_mgr       True    10.9.1.0/24 (indirect/local)
+10.9.200.10/32  bgp-evpn    bgp_evpn_mgr  False   10.255.0.13/32 (indirect/vxlan)
+
+lb1# vtysh -c 'show bgp ipv4 unicast neighbors 10.9.1.1 advertised-routes'
+  *>  10.9.200.10/32   0.0.0.0(lb1)             0             0 i
+
+lb2# vtysh -c 'show bgp ipv4 unicast neighbors 10.9.1.1 advertised-routes'
+  *>  10.9.200.10/32   0.0.0.0(lb2)             0             0 i

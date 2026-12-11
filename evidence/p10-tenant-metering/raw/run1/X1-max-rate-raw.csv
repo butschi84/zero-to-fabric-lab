@@ -1,0 +1,4 @@
+tenant,max_mbit_1min,window_start_utc,window_end_utc
+cust-a,10.86,07:58:30,07:59:30
+cust-b,26.57,07:47:40,07:48:40
+cust-c,7.48,07:59:30,08:00:30

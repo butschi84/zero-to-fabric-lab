@@ -1,0 +1,3 @@
+connections on lb1: 10, broken 10 at +0.38..+0.83 s ConnectionResetError=10
+connections on lb2: 10, broken 0
+csv:20,10

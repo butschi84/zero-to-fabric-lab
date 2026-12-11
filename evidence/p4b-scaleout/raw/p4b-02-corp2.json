@@ -1,0 +1,1 @@
+{"mode": "dist", "url": "http://10.9.200.10/", "n": 100, "per_source": {"default": {"lb1|srv1": 18, "lb1|srv2": 18, "lb1|srv3": 19, "lb2|srv1": 15, "lb2|srv2": 15, "lb2|srv3": 15}}}

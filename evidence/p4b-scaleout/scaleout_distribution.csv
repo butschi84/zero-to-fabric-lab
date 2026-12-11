@@ -1,0 +1,13 @@
+client,lb_node,server,answers_of_100
+corp1,lb1,srv1,10
+corp1,lb1,srv2,10
+corp1,lb1,srv3,9
+corp1,lb2,srv1,24
+corp1,lb2,srv2,24
+corp1,lb2,srv3,23
+corp2,lb1,srv1,18
+corp2,lb1,srv2,18
+corp2,lb1,srv3,19
+corp2,lb2,srv1,15
+corp2,lb2,srv2,15
+corp2,lb2,srv3,15

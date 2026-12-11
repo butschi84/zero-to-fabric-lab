@@ -6,10 +6,11 @@
 #   make configs                    regenerate all SR Linux startup configs
 #   make load / make load-stop      phase 9 background traffic
 #   make fault F=link|mac|mtu|sitecut|onchange|wan|all   phase 9 fault scenarios
+#   make p10-load / p10-load-stop / make p10-x1   phase 10 customer profiles, X1 evidence
 PHASE ?= p0-mini
 CLAB  := $(CURDIR)/scripts/clab.sh
 
-.PHONY: tools deploy destroy evidence configs inspect graph list fault load load-stop
+.PHONY: tools deploy destroy evidence configs inspect graph list fault load load-stop p10-load p10-load-stop p10-x1
 tools:
 	docker build -q -t ztf-tools:1 images/ztf-tools
 	docker build -q -t ztf-frr:1 images/ztf-frr
@@ -41,6 +42,14 @@ load-stop:
 F ?= all
 fault:
 	bash phases/p9-observability/faults.sh $(F)
+
+# phase 10: customer load profiles (60 min) and the X1 evidence once the run has ended
+p10-load:
+	bash phases/p10-tenant-metering/load/profile.sh start
+p10-load-stop:
+	bash phases/p10-tenant-metering/load/profile.sh stop
+p10-x1:
+	bash phases/p10-tenant-metering/x1.sh
 
 configs:
 	python3 tools/gen_configs.py

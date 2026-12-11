@@ -1,0 +1,1 @@
+{"mode": "sticky", "url": "http://10.9.200.10/", "first": ["lb1", "srv2"], "cookie": "SERVERID=s2", "n": 40, "counts": {"lb1|srv2": 16, "lb2|srv2": 24}}

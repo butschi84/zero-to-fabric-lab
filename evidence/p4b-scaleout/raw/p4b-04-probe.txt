@@ -1,0 +1,7 @@
+requests=742 ok=742 failed=0 first_fail_s=- last_fail_s=-
+withdraw_after_s=0.30 haproxy_stop_after_s=7.17
+seen with 1 route(s): spine1 (Type-5) after 4.23 s, leaf1 (next hops) after 9.76 s (polled, ~1 s steps)
+answered before event: lb1=84 lb2=58
+answered after event:  lb1=4 lb2=596
+failure kinds: -
+csv:742,742,0,,,0.30,7.17,4.23,9.76

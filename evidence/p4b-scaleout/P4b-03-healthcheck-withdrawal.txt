@@ -1,0 +1,31 @@
+# P4b-03 · lb1 · 2026-12-11T12:00:35Z
+method: corp1 and corp2 each open a new connection to 10.9.200.10 every 50 ms (timeout 0.5 s),
+        event on lb1 at t=4 s; /vip-health.sh checks /healthz every 0.5 s, withdraws after 2 failures
+
+A) pkill haproxy on lb1, run 1:
+  requests=556 ok=531 failed=25 first_fail_s=-2.85 last_fail_s=0.78
+  withdraw_after_s=0.78
+  seen with 1 route(s): spine1 (Type-5) after 1.90 s, leaf1 (next hops) after 8.03 s (polled, ~1 s steps)
+  answered before event: lb1=34 lb2=78
+  answered after event:  lb2=419
+  failure kinds: ConnectionRefusedError=24 TimeoutError=1
+
+B) lb1 cannot reach any backend (HAProxy runs, /healthz 503 once checks fail):
+  requests=528 ok=510 failed=18 first_fail_s=0.32 last_fail_s=2.62
+  withdraw_after_s=2.59
+  seen with 1 route(s): spine1 (Type-5) after 5.97 s, leaf1 (next hops) after 10.60 s (polled, ~1 s steps)
+  answered before event: lb1=88 lb2=70
+  answered after event:  lb2=352
+  failure kinds: HTTP503=10 TimeoutError=8
+
+all runs (failed / withdraw after / last failure after, s):
+  run 1 haproxy killed        failed=25  withdraw=0.78  last_fail=0.78  spine1=1.90  leaf1=8.03
+  run 2 haproxy killed        failed=22  withdraw=0.79  last_fail=0.81  spine1=5.18  leaf1=5.68
+  run 3 haproxy killed        failed=16  withdraw=0.75  last_fail=0.77  spine1=2.56  leaf1=8.63
+  run 4 backends unreachable  failed=18  withdraw=2.59  last_fail=2.62  spine1=5.97  leaf1=10.60
+
+lb1# cat /var/log/vip-health.log | tail -4   (epoch, action)
+  1796990385.359 withdraw 10.9.200.10/32 (healthcheck)
+  1796990400.665 announce 10.9.200.10/32
+  1796990416.039 withdraw 10.9.200.10/32 (healthcheck)
+  1796990430.483 announce 10.9.200.10/32

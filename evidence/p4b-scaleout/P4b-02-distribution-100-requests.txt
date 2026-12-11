@@ -1,0 +1,20 @@
+# P4b-02 · corp1 · 2026-12-11T11:58:42Z
+method: 100 HTTP requests per client to 10.9.200.10 (new TCP connection each); X-LB header = balancer node,
+        body = backend. leaf1 hashes each flow (5-tuple) to leaf2/lb1 or leaf3/lb2; each node round robin
+
+client   node   server answers
+corp1    lb1    srv1   10
+corp1    lb1    srv2   10
+corp1    lb1    srv3   9
+corp1    lb2    srv1   24
+corp1    lb2    srv2   24
+corp1    lb2    srv3   23
+corp2    lb1    srv1   18
+corp2    lb1    srv2   18
+corp2    lb1    srv3   19
+corp2    lb2    srv1   15
+corp2    lb2    srv2   15
+corp2    lb2    srv3   15
+
+per node:    corp1 lb1=29 corp1 lb2=71 corp2 lb1=55 corp2 lb2=45
+per backend: corp1 srv1=34 corp1 srv2=34 corp1 srv3=32 corp2 srv1=33 corp2 srv2=33 corp2 srv3=34

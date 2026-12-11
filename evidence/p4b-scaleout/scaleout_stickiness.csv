@@ -1,0 +1,14 @@
+test,source,lb_node,server,answers
+cookie,corp1,lb1,srv2,16
+cookie,corp1,lb2,srv2,24
+cookie,corp2,lb1,srv2,26
+cookie,corp2,lb2,srv2,14
+source-hash,10.1.1.11,lb1,srv2,8
+source-hash,10.1.1.11,lb2,srv2,12
+source-hash,10.1.1.21,lb1,srv1,12
+source-hash,10.1.1.21,lb2,srv1,8
+source-hash,10.1.1.22,lb1,srv3,8
+source-hash,10.1.1.22,lb2,srv3,12
+source-hash,10.1.1.23,lb1,srv2,8
+source-hash,10.1.1.23,lb2,srv2,12
+source-hash,10.1.1.12,lb2,srv2,20

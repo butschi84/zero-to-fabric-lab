@@ -1,0 +1,23 @@
+# P4b-05 · leaf1 · 2026-12-11T12:02:47Z
+method: lb2 drained, so all 20 keep-alive connections (10 from corp1, 10 from corp2) start on lb1;
+        at t=4 s lb2 announces again (leaf1: 1 -> 2 VTEPs); one request per connection every 0.5 s
+
+run 1:
+  connections on lb1: 20, broken 5 at +7.33..+7.38 s ConnectionResetError=5
+  announce_after_s=0.99
+  seen with 2 route(s): spine1 (Type-5) after 4.27 s, leaf1 (next hops) after 8.08 s (polled, ~1 s steps)
+  answered after event:  lb1=178 lb2=44
+
+run 2:
+  connections on lb1: 20, broken 10 at +5.64..+5.68 s ConnectionResetError=10
+  announce_after_s=0.66
+  seen with 2 route(s): spine1 (Type-5) after 4.39 s, leaf1 (next hops) after 6.45 s (polled, ~1 s steps)
+  answered after event:  lb1=199 lb2=31
+
+run 3:
+  connections on lb1: 20, broken 10 at +4.08..+4.12 s ConnectionResetError=10
+  announce_after_s=0.76
+  seen with 2 route(s): spine1 (Type-5) after 5.72 s, leaf1 (next hops) after 4.97 s (polled, ~1 s steps)
+  answered after event:  lb1=165 lb2=62
+
+SR Linux: no resilient hashing configured (default ECMP hash over the 5-tuple)

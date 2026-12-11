@@ -1,0 +1,6 @@
+test,requests_or_connections,failed_or_broken
+drain short requests,742,0
+drain keep-alive connections,20,10
+rehash run 1 keep-alive connections,20,5
+rehash run 2 keep-alive connections,20,10
+rehash run 3 keep-alive connections,20,10

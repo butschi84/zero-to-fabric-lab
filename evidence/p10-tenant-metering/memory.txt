@@ -1,0 +1,17 @@
+node                      mem_MiB    cpu_%
+a-vm1                           5     0.00
+a-vm2                          10     0.00
+b-vm1                           4     0.00
+b-vm2                           5     0.00
+border1                      1619     0.00
+c-vm1                           4     0.00
+c-vm2                           5     0.00
+fw                             40     0.02
+inet                            5     0.00
+leaf1                        1538     0.00
+leaf2                        1535     0.00
+spine1                       1521     0.00
+spine2                       1529     0.00
+obs-gnmic                      64     0.02
+obs-prometheus                 94     0.05
+obs-grafana                   377     0.11

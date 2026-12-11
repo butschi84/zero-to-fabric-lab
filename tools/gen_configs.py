@@ -300,7 +300,7 @@ def server_bgp(L, name, ph):
     all equal paths (servers have different AS numbers)."""
     t, peers = ph["server_bgp"][name]
     v, bg = vrf(t), f"set / network-instance {vrf(t)} protocols bgp"
-    L += ["set / routing-policy prefix-set anycast-vips prefix 10.9.100.0/24 mask-length-range 32..32",
+    L += [f"set / routing-policy prefix-set anycast-vips prefix {ph.get('anycast_range', '10.9.100.0/24')} mask-length-range 32..32",
           "set / routing-policy policy from-servers statement 10 match prefix-set anycast-vips",
           "set / routing-policy policy from-servers statement 10 action policy-result accept",
           "set / routing-policy policy from-servers default-action policy-result reject",
@@ -431,6 +431,23 @@ PHASES = {
               "leaf3": [("corp", "shared", "10.1.0.0/16 mask-length-range 24..32")]},
         server_bgp={"leaf2": ("shared", [("10.9.1.11", 65411, "srv1")]),
                     "leaf3": ("shared", [("10.9.1.12", 65412, "srv2"), ("10.9.1.13", 65413, "srv3")])}),
+    # Phase 4b: scale-out of ONE VIP. lb1 (leaf2, rack A) and lb2 (leaf3, rack
+    # B) run HAProxy and FRR and both announce 10.9.200.10/32 while HAProxy is
+    # healthy; the fabric spreads clients over both (ECMP). srv1-3 are plain
+    # web servers behind both balancers. Same racks, VLAN 901 and leaks as p4.
+    "p4b-scaleout": dict(
+        leafs=["leaf1", "leaf2", "leaf3"], borders=[], features={"bgp", "evpn", "l3"},
+        nets=[("corp", 1, ["leaf1"]), ("shared", 1, ["leaf2", "leaf3"])],
+        ports={"leaf1": [("ethernet-1/1", 101, "corp1"), ("ethernet-1/2", 101, "corp2")],
+               "leaf2": [("ethernet-1/1", 901, "srv1"), ("ethernet-1/2", 901, "lb1")],
+               "leaf3": [("ethernet-1/1", 901, "srv2"), ("ethernet-1/2", 901, "srv3"), ("ethernet-1/3", 901, "lb2")]},
+        vrf_only={"leaf1": ["shared"], "leaf2": ["corp"], "leaf3": ["corp"]},
+        leak={"leaf1": [("shared", "corp", "10.9.0.0/16 mask-length-range 24..32")],
+              "leaf2": [("corp", "shared", "10.1.0.0/16 mask-length-range 24..32")],
+              "leaf3": [("corp", "shared", "10.1.0.0/16 mask-length-range 24..32")]},
+        anycast_range="10.9.200.0/24",
+        server_bgp={"leaf2": ("shared", [("10.9.1.21", 65421, "lb1")]),
+                    "leaf3": ("shared", [("10.9.1.22", 65422, "lb2")])}),
     # Phase 5: hosting customers. cust-a and cust-b both use 10.0.0.0/24; a CE
     # router for cust-a (eBGP, prefix limit); shared DNS reached through the
     # border and a firewall that maps each customer to its own NAT range.
@@ -446,6 +463,19 @@ PHASES = {
         vrf_static={"border1": [("cust-a", "10.9.1.53/32", "10.250.1.23"), ("cust-b", "10.9.1.53/32", "10.250.1.25"),
                                 ("shared", "100.64.0.0/16", "10.250.1.19")]},
         ce_bgp={"leaf2": ("cust-a", "ethernet-1/3", "10.11.254.0", "10.11.254.1", 64611, 5)}),
+    # Phase 10: metering per customer. The phase 5 customers, all three on both
+    # leafs from the start (cust-c is no longer onboarded at run time), every
+    # customer VRF with a static default to the firewall, behind which `inet`
+    # stands in for the internet (north-south traffic per customer).
+    "p10-tenant-metering": dict(
+        leafs=["leaf1", "leaf2"], borders=["border1"], features={"bgp", "evpn", "l3"},
+        nets=[(t, 1, ["leaf1", "leaf2"], "10.0.0") for t in ("cust-a", "cust-b", "cust-c")],
+        ports={l: [("ethernet-1/1", 1101, f"a-vm{i}"), ("ethernet-1/2", 1201, f"b-vm{i}"), ("ethernet-1/3", 1301, f"c-vm{i}")]
+               for i, l in ((1, "leaf1"), (2, "leaf2"))},
+        vrf_only={"border1": ["cust-a", "cust-b", "cust-c"]},
+        fw_static={"border1": ("ethernet-1/1", ["cust-a", "cust-b", "cust-c"])},
+        vrf_static={"border1": [(t, "0.0.0.0/0", f"10.250.1.{2 * n + 1}") for t, n in
+                                (("cust-a", 11), ("cust-b", 12), ("cust-c", 13))]}),
     # Phase 6: operations. srv-mh is dual-homed (LACP) to leaf1+leaf2 with one
     # ESI (all-active); cl3 on leaf3 measures every failure.
     "p6-multihoming": dict(

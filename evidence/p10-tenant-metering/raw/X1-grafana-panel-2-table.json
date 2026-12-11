@@ -1,0 +1,661 @@
+{
+ "panel": "Volume per customer in the range (MB = 10^6 bytes, counter difference end - start)",
+ "window": [
+  "2026-11-30T16:09:56Z",
+  "2026-11-30T17:09:56Z"
+ ],
+ "queries": [
+  {
+   "refId": "EW",
+   "expr": "sum by (tenant) ((label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"} offset $__range) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"} offset $__range))), \"tenant\", \"cust-a\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"} offset $__range) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"} offset $__range))), \"tenant\", \"cust-b\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"} offset $__range) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"} offset $__range))), \"tenant\", \"cust-c\", \"\", \"\"))) / 1e6",
+   "legendFormat": "{{tenant}}"
+  },
+  {
+   "refId": "NS",
+   "expr": "sum by (tenant) ((label_replace(((sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}))) - ((sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset $__range) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset $__range))), \"tenant\", \"cust-a\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}))) - ((sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset $__range) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset $__range))), \"tenant\", \"cust-b\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}))) - ((sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset $__range) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset $__range))), \"tenant\", \"cust-c\", \"\", \"\"))) / 1e6",
+   "legendFormat": "{{tenant}}"
+  },
+  {
+   "refId": "ALL",
+   "expr": "sum by (tenant) ((label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"} offset $__range) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"} offset $__range)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset $__range) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset $__range))), \"tenant\", \"cust-a\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"} offset $__range) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"} offset $__range)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset $__range) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset $__range))), \"tenant\", \"cust-b\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"} offset $__range) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"} offset $__range)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset $__range) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset $__range))), \"tenant\", \"cust-c\", \"\", \"\"))) / 1e6",
+   "legendFormat": "{{tenant}}"
+  },
+  {
+   "refId": "SHARE",
+   "expr": "100 * sum by (tenant) ((label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"} offset $__range) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"} offset $__range)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset $__range) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset $__range))), \"tenant\", \"cust-a\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"} offset $__range) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"} offset $__range)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset $__range) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset $__range))), \"tenant\", \"cust-b\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"} offset $__range) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"} offset $__range)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset $__range) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset $__range))), \"tenant\", \"cust-c\", \"\", \"\"))) / scalar(sum((label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"} offset $__range) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"} offset $__range)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset $__range) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset $__range))), \"tenant\", \"cust-a\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"} offset $__range) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"} offset $__range)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset $__range) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset $__range))), \"tenant\", \"cust-b\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"} offset $__range) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"} offset $__range)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset $__range) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset $__range))), \"tenant\", \"cust-c\", \"\", \"\"))))",
+   "legendFormat": "{{tenant}}"
+  }
+ ],
+ "response": {
+  "results": {
+   "ALL": {
+    "status": 200,
+    "frames": [
+     {
+      "schema": {
+       "refId": "ALL",
+       "meta": {
+        "type": "numeric-multi",
+        "typeVersion": [
+         0,
+         1
+        ],
+        "custom": {
+         "calculatedMinStep": 10000,
+         "resultType": "vector"
+        },
+        "executedQueryString": "Expr: sum by (tenant) ((label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"} offset 3600s) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"} offset 3600s)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset 3600s) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset 3600s))), \"tenant\", \"cust-a\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"} offset 3600s) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"} offset 3600s)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset 3600s) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset 3600s))), \"tenant\", \"cust-b\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"} offset 3600s) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"} offset 3600s)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset 3600s) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset 3600s))), \"tenant\", \"cust-c\", \"\", \"\"))) / 1e6\nStep: 10s"
+       },
+       "fields": [
+        {
+         "name": "Time",
+         "type": "time",
+         "typeInfo": {
+          "frame": "time.Time"
+         },
+         "config": {
+          "interval": 10000
+         }
+        },
+        {
+         "name": "Value",
+         "type": "number",
+         "typeInfo": {
+          "frame": "float64"
+         },
+         "labels": {
+          "tenant": "cust-a"
+         },
+         "config": {
+          "displayNameFromDS": "cust-a"
+         }
+        }
+       ]
+      },
+      "data": {
+       "values": [
+        [
+         1796058596000
+        ],
+        [
+         4814.898874
+        ]
+       ]
+      }
+     },
+     {
+      "schema": {
+       "refId": "ALL",
+       "meta": {
+        "type": "numeric-multi",
+        "typeVersion": [
+         0,
+         1
+        ],
+        "custom": {
+         "resultType": "vector"
+        }
+       },
+       "fields": [
+        {
+         "name": "Time",
+         "type": "time",
+         "typeInfo": {
+          "frame": "time.Time"
+         },
+         "config": {
+          "interval": 10000
+         }
+        },
+        {
+         "name": "Value",
+         "type": "number",
+         "typeInfo": {
+          "frame": "float64"
+         },
+         "labels": {
+          "tenant": "cust-b"
+         },
+         "config": {
+          "displayNameFromDS": "cust-b"
+         }
+        }
+       ]
+      },
+      "data": {
+       "values": [
+        [
+         1796058596000
+        ],
+        [
+         7610.828581
+        ]
+       ]
+      }
+     },
+     {
+      "schema": {
+       "refId": "ALL",
+       "meta": {
+        "type": "numeric-multi",
+        "typeVersion": [
+         0,
+         1
+        ],
+        "custom": {
+         "resultType": "vector"
+        }
+       },
+       "fields": [
+        {
+         "name": "Time",
+         "type": "time",
+         "typeInfo": {
+          "frame": "time.Time"
+         },
+         "config": {
+          "interval": 10000
+         }
+        },
+        {
+         "name": "Value",
+         "type": "number",
+         "typeInfo": {
+          "frame": "float64"
+         },
+         "labels": {
+          "tenant": "cust-c"
+         },
+         "config": {
+          "displayNameFromDS": "cust-c"
+         }
+        }
+       ]
+      },
+      "data": {
+       "values": [
+        [
+         1796058596000
+        ],
+        [
+         860.192206
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "EW": {
+    "status": 200,
+    "frames": [
+     {
+      "schema": {
+       "refId": "EW",
+       "meta": {
+        "type": "numeric-multi",
+        "typeVersion": [
+         0,
+         1
+        ],
+        "custom": {
+         "calculatedMinStep": 10000,
+         "resultType": "vector"
+        },
+        "executedQueryString": "Expr: sum by (tenant) ((label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"} offset 3600s) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"} offset 3600s))), \"tenant\", \"cust-a\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"} offset 3600s) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"} offset 3600s))), \"tenant\", \"cust-b\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"} offset 3600s) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"} offset 3600s))), \"tenant\", \"cust-c\", \"\", \"\"))) / 1e6\nStep: 10s"
+       },
+       "fields": [
+        {
+         "name": "Time",
+         "type": "time",
+         "typeInfo": {
+          "frame": "time.Time"
+         },
+         "config": {
+          "interval": 10000
+         }
+        },
+        {
+         "name": "Value",
+         "type": "number",
+         "typeInfo": {
+          "frame": "float64"
+         },
+         "labels": {
+          "tenant": "cust-a"
+         },
+         "config": {
+          "displayNameFromDS": "cust-a"
+         }
+        }
+       ]
+      },
+      "data": {
+       "values": [
+        [
+         1796058596000
+        ],
+        [
+         4328.396444
+        ]
+       ]
+      }
+     },
+     {
+      "schema": {
+       "refId": "EW",
+       "meta": {
+        "type": "numeric-multi",
+        "typeVersion": [
+         0,
+         1
+        ],
+        "custom": {
+         "resultType": "vector"
+        }
+       },
+       "fields": [
+        {
+         "name": "Time",
+         "type": "time",
+         "typeInfo": {
+          "frame": "time.Time"
+         },
+         "config": {
+          "interval": 10000
+         }
+        },
+        {
+         "name": "Value",
+         "type": "number",
+         "typeInfo": {
+          "frame": "float64"
+         },
+         "labels": {
+          "tenant": "cust-b"
+         },
+         "config": {
+          "displayNameFromDS": "cust-b"
+         }
+        }
+       ]
+      },
+      "data": {
+       "values": [
+        [
+         1796058596000
+        ],
+        [
+         7225.780292
+        ]
+       ]
+      }
+     },
+     {
+      "schema": {
+       "refId": "EW",
+       "meta": {
+        "type": "numeric-multi",
+        "typeVersion": [
+         0,
+         1
+        ],
+        "custom": {
+         "resultType": "vector"
+        }
+       },
+       "fields": [
+        {
+         "name": "Time",
+         "type": "time",
+         "typeInfo": {
+          "frame": "time.Time"
+         },
+         "config": {
+          "interval": 10000
+         }
+        },
+        {
+         "name": "Value",
+         "type": "number",
+         "typeInfo": {
+          "frame": "float64"
+         },
+         "labels": {
+          "tenant": "cust-c"
+         },
+         "config": {
+          "displayNameFromDS": "cust-c"
+         }
+        }
+       ]
+      },
+      "data": {
+       "values": [
+        [
+         1796058596000
+        ],
+        [
+         429.891834
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "NS": {
+    "status": 200,
+    "frames": [
+     {
+      "schema": {
+       "refId": "NS",
+       "meta": {
+        "type": "numeric-multi",
+        "typeVersion": [
+         0,
+         1
+        ],
+        "custom": {
+         "calculatedMinStep": 10000,
+         "resultType": "vector"
+        },
+        "executedQueryString": "Expr: sum by (tenant) ((label_replace(((sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}))) - ((sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset 3600s) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset 3600s))), \"tenant\", \"cust-a\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}))) - ((sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset 3600s) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset 3600s))), \"tenant\", \"cust-b\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}))) - ((sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset 3600s) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset 3600s))), \"tenant\", \"cust-c\", \"\", \"\"))) / 1e6\nStep: 10s"
+       },
+       "fields": [
+        {
+         "name": "Time",
+         "type": "time",
+         "typeInfo": {
+          "frame": "time.Time"
+         },
+         "config": {
+          "interval": 10000
+         }
+        },
+        {
+         "name": "Value",
+         "type": "number",
+         "typeInfo": {
+          "frame": "float64"
+         },
+         "labels": {
+          "tenant": "cust-a"
+         },
+         "config": {
+          "displayNameFromDS": "cust-a"
+         }
+        }
+       ]
+      },
+      "data": {
+       "values": [
+        [
+         1796058596000
+        ],
+        [
+         486.50243
+        ]
+       ]
+      }
+     },
+     {
+      "schema": {
+       "refId": "NS",
+       "meta": {
+        "type": "numeric-multi",
+        "typeVersion": [
+         0,
+         1
+        ],
+        "custom": {
+         "resultType": "vector"
+        }
+       },
+       "fields": [
+        {
+         "name": "Time",
+         "type": "time",
+         "typeInfo": {
+          "frame": "time.Time"
+         },
+         "config": {
+          "interval": 10000
+         }
+        },
+        {
+         "name": "Value",
+         "type": "number",
+         "typeInfo": {
+          "frame": "float64"
+         },
+         "labels": {
+          "tenant": "cust-b"
+         },
+         "config": {
+          "displayNameFromDS": "cust-b"
+         }
+        }
+       ]
+      },
+      "data": {
+       "values": [
+        [
+         1796058596000
+        ],
+        [
+         385.048289
+        ]
+       ]
+      }
+     },
+     {
+      "schema": {
+       "refId": "NS",
+       "meta": {
+        "type": "numeric-multi",
+        "typeVersion": [
+         0,
+         1
+        ],
+        "custom": {
+         "resultType": "vector"
+        }
+       },
+       "fields": [
+        {
+         "name": "Time",
+         "type": "time",
+         "typeInfo": {
+          "frame": "time.Time"
+         },
+         "config": {
+          "interval": 10000
+         }
+        },
+        {
+         "name": "Value",
+         "type": "number",
+         "typeInfo": {
+          "frame": "float64"
+         },
+         "labels": {
+          "tenant": "cust-c"
+         },
+         "config": {
+          "displayNameFromDS": "cust-c"
+         }
+        }
+       ]
+      },
+      "data": {
+       "values": [
+        [
+         1796058596000
+        ],
+        [
+         430.300372
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "SHARE": {
+    "status": 200,
+    "frames": [
+     {
+      "schema": {
+       "refId": "SHARE",
+       "meta": {
+        "type": "numeric-multi",
+        "typeVersion": [
+         0,
+         1
+        ],
+        "custom": {
+         "calculatedMinStep": 10000,
+         "resultType": "vector"
+        },
+        "executedQueryString": "Expr: 100 * sum by (tenant) ((label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"} offset 3600s) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"} offset 3600s)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset 3600s) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset 3600s))), \"tenant\", \"cust-a\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"} offset 3600s) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"} offset 3600s)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset 3600s) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset 3600s))), \"tenant\", \"cust-b\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"} offset 3600s) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"} offset 3600s)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset 3600s) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset 3600s))), \"tenant\", \"cust-c\", \"\", \"\"))) / scalar(sum((label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/1\",subinterface_index=\"0\"} offset 3600s) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1101\"} offset 3600s)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset 3600s) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"11\"} offset 3600s))), \"tenant\", \"cust-a\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/2\",subinterface_index=\"0\"} offset 3600s) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1201\"} offset 3600s)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset 3600s) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"12\"} offset 3600s))), \"tenant\", \"cust-b\", \"\", \"\") or label_replace(((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"}) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"})) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"}))) - ((sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"ethernet-1/3\",subinterface_index=\"0\"} offset 3600s) - sum(srl_interface_subinterface_statistics_in_octets{source=~\"leaf.\",interface_name=\"irb0\",subinterface_index=\"1301\"} offset 3600s)) + (sum(srl_interface_subinterface_statistics_out_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset 3600s) + sum(srl_interface_subinterface_statistics_in_octets{source=\"border1\",interface_name=\"ethernet-1/1\",subinterface_index=\"13\"} offset 3600s))), \"tenant\", \"cust-c\", \"\", \"\"))))\nStep: 10s"
+       },
+       "fields": [
+        {
+         "name": "Time",
+         "type": "time",
+         "typeInfo": {
+          "frame": "time.Time"
+         },
+         "config": {
+          "interval": 10000
+         }
+        },
+        {
+         "name": "Value",
+         "type": "number",
+         "typeInfo": {
+          "frame": "float64"
+         },
+         "labels": {
+          "tenant": "cust-a"
+         },
+         "config": {
+          "displayNameFromDS": "cust-a"
+         }
+        }
+       ]
+      },
+      "data": {
+       "values": [
+        [
+         1796058596000
+        ],
+        [
+         36.24061410015778
+        ]
+       ]
+      }
+     },
+     {
+      "schema": {
+       "refId": "SHARE",
+       "meta": {
+        "type": "numeric-multi",
+        "typeVersion": [
+         0,
+         1
+        ],
+        "custom": {
+         "resultType": "vector"
+        }
+       },
+       "fields": [
+        {
+         "name": "Time",
+         "type": "time",
+         "typeInfo": {
+          "frame": "time.Time"
+         },
+         "config": {
+          "interval": 10000
+         }
+        },
+        {
+         "name": "Value",
+         "type": "number",
+         "typeInfo": {
+          "frame": "float64"
+         },
+         "labels": {
+          "tenant": "cust-b"
+         },
+         "config": {
+          "displayNameFromDS": "cust-b"
+         }
+        }
+       ]
+      },
+      "data": {
+       "values": [
+        [
+         1796058596000
+        ],
+        [
+         57.28492099302029
+        ]
+       ]
+      }
+     },
+     {
+      "schema": {
+       "refId": "SHARE",
+       "meta": {
+        "type": "numeric-multi",
+        "typeVersion": [
+         0,
+         1
+        ],
+        "custom": {
+         "resultType": "vector"
+        }
+       },
+       "fields": [
+        {
+         "name": "Time",
+         "type": "time",
+         "typeInfo": {
+          "frame": "time.Time"
+         },
+         "config": {
+          "interval": 10000
+         }
+        },
+        {
+         "name": "Value",
+         "type": "number",
+         "typeInfo": {
+          "frame": "float64"
+         },
+         "labels": {
+          "tenant": "cust-c"
+         },
+         "config": {
+          "displayNameFromDS": "cust-c"
+         }
+        }
+       ]
+      },
+      "data": {
+       "values": [
+        [
+         1796058596000
+        ],
+        [
+         6.474464906821929
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

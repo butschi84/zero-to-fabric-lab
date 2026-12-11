@@ -1,0 +1,7 @@
+requests=300 ok=299 failed=1 first_fail_s=6.68 last_fail_s=6.68
+announce_after_s=0.99
+seen with 2 route(s): spine1 (Type-5) after 4.27 s, leaf1 (next hops) after 8.08 s (polled, ~1 s steps)
+answered before event: lb1=77
+answered after event:  lb1=178 lb2=44
+failure kinds: ConnectionResetError=1
+csv:300,299,1,6.68,6.68,0.99,4.27,8.08

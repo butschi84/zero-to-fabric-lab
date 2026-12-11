@@ -1,0 +1,15 @@
+# P4b-04 · lb1 · 2026-12-11T12:01:12Z
+method: t=4 s 'touch /run/drain' on lb1 (route withdrawn), t=11 s HAProxy on lb1 stopped. Meanwhile corp1+corp2:
+        a new connection every 50 ms each, plus 10 keep-alive connections each, 5 on lb1 + 5 on lb2 (1 request / 0.5 s)
+
+short requests (times relative to the drain):
+  requests=742 ok=742 failed=0 first_fail_s=- last_fail_s=-
+  withdraw_after_s=0.30 haproxy_stop_after_s=7.17
+  seen with 1 route(s): spine1 (Type-5) after 4.23 s, leaf1 (next hops) after 9.76 s (polled, ~1 s steps)
+  answered before event: lb1=84 lb2=58
+  answered after event:  lb1=4 lb2=596
+  failure kinds: -
+
+keep-alive connections (opened before the drain, never reopened):
+  connections on lb1: 10, broken 10 at +0.38..+0.83 s ConnectionResetError=10
+  connections on lb2: 10, broken 0

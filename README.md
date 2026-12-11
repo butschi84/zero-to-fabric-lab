@@ -28,10 +28,12 @@ Docker Desktop.
 | 3a | `phases/p3a-vrf` | VRFs, L3VNI, symmetric IRB, anycast gateway, DHCP relay (option 82, unique giaddr), RT mismatch | done |
 | 3b | `phases/p3b-border` | border leafs, firewall (FRR + iptables), WAN, Type-5 default, shared services via leaking and via firewall | done |
 | 4 | `phases/p4-lb` | load balancing: ECMP, anycast VIP via BGP from FRR servers, HAProxy + keepalived (VRRP across the fabric) | done |
+| 4b | `phases/p4b-scaleout` | scale-out of one VIP: two HAProxy nodes announce the same /32 by BGP (FRR), ECMP across racks, health-check withdrawal, graceful drain, rehash, stickiness across nodes | done |
 | 5 | `phases/p5-customers` | customer VRFs with overlapping IPs, customer CE with prefix limit, deliberate leak, shared service via NAT firewall, onboarding script | done |
 | 6 | `phases/p6-multihoming` | ESI multihoming (LACP, all-active, DF, aliasing), failure tests in four variants | done |
 | 8 | `phases/p8-multisite` | two sites with two gateways each, DCI variant B (eBGP-EVPN, next hop unchanged), WAN netem, stretched L2 vs L3; branch (SR Linux, VRFs as L3VNIs) over IPsec (strongSwan), two WAN paths, gateway and site failure, anycast service failover | done |
 | 9 | `phases/p9-observability` | phase 8 watched out of band: gNMI -> gnmic -> OTLP, syslog, probes, IPsec counters, a collector per site managed by LinkMesh (OpAMP), Prometheus, Loki, Grafana dashboard as code; link / MAC / MTU / site-cut faults with detection times | done |
+| 10 | `phases/p10-tenant-metering` | metering per customer: switch counters per customer (east-west and north-south), dashboard "Pro Kunde", load profiles; later sFlow vs. counters, 95th percentile, policers, ECMP imbalance | in progress (X1 done) |
 | 7 | – | Clabernetes on Kubernetes | later |
 
 Each phase directory has its own README (what it shows, which article and
@@ -125,6 +127,20 @@ edited. Packet views are decoded headless with `tshark` (no GUI screenshots).
   clab 0.83; the PNGs use the default force layout.
 - Docker Desktop reports 0 B memory for SR Linux nodes in `docker stats`
   (they share a netns sidecar); `memory.txt` reads the cgroup instead.
+
+## Publishing to GitHub
+
+The public copy at https://github.com/butschi84/zero-to-fabric-lab is a snapshot of
+this repository: GitHub gets one new commit per publication, never this history and
+never a force-push. `tools/publish-github.sh` builds that commit from `origin/main`
+(or `REF=<commit>`) on top of GitHub's main and checks it: one new commit, noreply
+author, no co-author trailer, Apache-2.0 LICENSE, and no private addresses, local
+paths, internal hosts, tokens or agent names in any file, binaries included.
+
+```sh
+tools/publish-github.sh                                  # dry run: build + check only
+GO=yes MSG="Update: phase 10" tools/publish-github.sh    # push, then tag the published commit gh-YYYY-MM-DD
+```
 
 ## Licences
 

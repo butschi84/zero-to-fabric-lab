@@ -1,0 +1,13 @@
+# P4b-06 · corp1 · 2026-12-11T12:02:52Z
+A) cookie SERVERID insert (port 80): first request without cookie, then 40 requests
+   (new connection each) with the cookie; ECMP spreads them over both nodes
+   corp1: first answer srv2 via lb1, cookie SERVERID=s2 -> lb1 -> srv2: 16  lb2 -> srv2: 24
+   corp2: first answer srv2 via lb2, cookie SERVERID=s2 -> lb1 -> srv2: 26  lb2 -> srv2: 14
+
+B) balance source + hash-type consistent (port 81), same server list on both nodes;
+   20 requests per source address (new connection each)
+   10.1.1.11  lb1 -> srv2: 8  lb2 -> srv2: 12
+   10.1.1.21  lb1 -> srv1: 12  lb2 -> srv1: 8
+   10.1.1.22  lb1 -> srv3: 8  lb2 -> srv3: 12
+   10.1.1.23  lb1 -> srv2: 8  lb2 -> srv2: 12
+   10.1.1.12  lb2 -> srv2: 20
